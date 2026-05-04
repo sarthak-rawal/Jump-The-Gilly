@@ -1,0 +1,597 @@
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                         JUMP THE GILLY — PROJECT ROADMAP                        ║
+║                     Full Structure · Folders · Files · Purpose                  ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HOW TO START THE GAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Open a terminal in this folder (Jump the Gilly/)
+  2. Run: npm run install-all      ← only needed once, installs everything
+  3. Run: npm start                ← starts both server + client together
+
+  Game runs at  →  http://localhost:3000
+  Admin panel   →  http://localhost:3000/admin   (key: gilly_admin_2024)
+  Server API    →  http://localhost:3001
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ROOT LEVEL   Jump the Gilly/
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  package.json
+  │   The root package file. Holds the scripts that run both the server
+  │   and the client at the same time using a tool called "concurrently".
+  │   Also stores the concurrently dev dependency.
+  │
+  │   Scripts inside:
+  │     npm start         → starts server + client together
+  │     npm run client    → starts only the React frontend
+  │     npm run server    → starts only the Node.js backend
+  │     npm run install-all → installs packages for root, client, and server
+  │
+  ROADMAP.txt
+      This file. A full reference map of every folder and file in the project.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SERVER SIDE   Jump the Gilly/server/
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Purpose of this folder:
+    Contains the Node.js + Express backend. It stores player data, records
+    fight results, handles matchmaking, and serves the admin panel data.
+    Runs on port 3001. No database — everything is saved to JSON files.
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  server/package.json                                                    │
+  │  Lists the server's npm dependencies:                                   │
+  │    express  → web framework that handles API routes                     │
+  │    cors     → allows the React frontend to talk to this server          │
+  │    uuid     → generates unique IDs for players and fights               │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  server/index.js                              ← MAIN SERVER FILE        │
+  │                                                                         │
+  │  The entire backend lives here. Handles:                                │
+  │                                                                         │
+  │  PLAYER ROUTES                                                          │
+  │    POST /api/player          → Create a new player. Sets starting       │
+  │                                stats based on their martial arts        │
+  │                                background. Saves to players.json.       │
+  │    GET  /api/player/:id      → Fetch a player by their unique ID.       │
+  │    PUT  /api/player/:id      → Update any player field.                 │
+  │                                                                         │
+  │  MATCHMAKING ROUTE                                                      │
+  │    GET  /api/matchmaking/:id → Picks the right opponent for the player. │
+  │                                If unranked fights remain, picks from    │
+  │                                unranked pool at the correct difficulty  │
+  │                                level (70, 70, 77, 73, 80 in order).     │
+  │                                Once ranked, matches closest rank in     │
+  │                                the ranked AI pool.                      │
+  │                                                                         │
+  │  FIGHT RECORDING ROUTE                                                  │
+  │    POST /api/fight           → Records a fight result. Updates the      │
+  │                                player's record (W/L), win streak,       │
+  │                                rank movement, applies XP from the       │
+  │                                opponent's background, checks for the    │
+  │                                5-win streak bonus (+10 all stats).      │
+  │                                                                         │
+  │  ADMIN ROUTES                                                           │
+  │    GET  /api/admin/players   → Returns all players (for admin panel).   │
+  │    GET  /api/admin/opponents → Returns all AI opponent data.            │
+  │    GET  /api/admin/fights    → Returns full fight history log.          │
+  │    PUT  /api/admin/player/:id/rank → Manually set a player's rank.      │
+  │    DELETE /api/admin/player/:id    → Delete a player permanently.       │
+  │                                                                         │
+  │  HELPER FUNCTIONS (inside index.js)                                     │
+  │    getStartingStats(bg)      → Returns the correct starting stats for   │
+  │                                each martial arts background.            │
+  │    calculateOverall(stats)   → Averages all 6 stats to get Overall.     │
+  │    applyXP(player, bg, won)  → Adds XP after a win. +50 base to all    │
+  │                                stats + background bonus. Every 50 XP   │
+  │                                on a stat increases that stat by 1.      │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  ── server/data/  ────────────────────────────────────────────────────────
+
+    Purpose: Stores all game data as JSON files.
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  server/data/aiOpponents.json                                         │
+    │                                                                       │
+    │  Contains all AI fighters the player can face. Two arrays:           │
+    │                                                                       │
+    │  "ranked" array — 15 fighters, Rank 1 through 15                     │
+    │    Each fighter has:                                                  │
+    │      id, name, nickname, background, rank, overallRating             │
+    │      stats: { hands, legs, takedown, tdDefense, submission, mma }    │
+    │                                                                       │
+    │    Rank 1  Iron Mike Torres  — Boxing     — Overall 94               │
+    │    Rank 2  Pablo Ruiz        — Muay Thai  — Overall 92               │
+    │    Rank 3  Jake Morrison     — BJJ        — Overall 90               │
+    │    Rank 4  Dave Chen         — Wrestling  — Overall 88               │
+    │    Rank 5  Kai Nakamura      — MMA        — Overall 86               │
+    │    Rank 6  Carlos Rivera     — Boxing     — Overall 85               │
+    │    Rank 7  Ana Volkov        — Kickboxing — Overall 83               │
+    │    Rank 8  Ben Okafor        — Wrestling  — Overall 82               │
+    │    Rank 9  Lin Wei           — Muay Thai  — Overall 81               │
+    │    Rank 10 Alex Petrov       — MMA        — Overall 80               │
+    │    Rank 11 Sam Hassan        — BJJ        — Overall 79               │
+    │    Rank 12 Mike O'Brien      — Boxing     — Overall 78               │
+    │    Rank 13 Rosa Santos       — Kickboxing — Overall 77               │
+    │    Rank 14 Viktor Sokolov    — Sambo      — Overall 76               │
+    │    Rank 15 Jordan Lee        — MMA        — Overall 75               │
+    │                                                                       │
+    │  "unranked" array — 25 fighters (Overall range: 65–80)               │
+    │    The first 5 match the exact difficulty order for new players:      │
+    │      u1  Tommy Price    — MMA        — Overall 70  (Fight 1)         │
+    │      u2  Ricardo Valdez — Boxing     — Overall 70  (Fight 2)         │
+    │      u3  Ray Nguyen     — Muay Thai  — Overall 77  (Fight 3)         │
+    │      u4  Tom Bradley    — Wrestling  — Overall 73  (Fight 4)         │
+    │      u5  Felix Obi      — BJJ        — Overall 80  (Fight 5)         │
+    │      ... plus 20 more varied unranked fighters                        │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    server/data/players.json       ← AUTO-CREATED when first player is made
+      Stores all player saves as key-value pairs (id → player object).
+
+    server/data/fights.json        ← AUTO-CREATED when first fight is recorded
+      Stores the full log of every fight ever played.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CLIENT SIDE   Jump the Gilly/client/
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Purpose of this folder:
+    The entire game UI lives here. Built with React 18. Uses Three.js for the
+    3D fight arena visualization. Communicates with the server via axios.
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  client/package.json                                                    │
+  │  Lists all frontend dependencies:                                       │
+  │    react / react-dom      → The UI library                             │
+  │    react-scripts          → Build toolchain (Create React App)          │
+  │    three                  → 3D engine for the fight arena canvas        │
+  │    axios                  → Makes HTTP calls to the server              │
+  │    react-router-dom       → Handles page routing (URL navigation)       │
+  │                                                                         │
+  │  Also sets "proxy": "http://localhost:3001" so API calls go to server.  │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  ── client/public/  ──────────────────────────────────────────────────────
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  client/public/index.html                                             │
+    │  The single HTML page the browser loads. Contains only a <div id=    │
+    │  "root"> that React mounts into. Sets the dark background color and   │
+    │  the page title "Jump the Gilly".                                     │
+    └───────────────────────────────────────────────────────────────────────┘
+
+  ── client/src/  ─────────────────────────────────────────────────────────
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  client/src/index.js                                                  │
+    │  The entry point. Mounts the <App /> component into the HTML root.   │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  client/src/App.jsx                          ← ROUTING HUB           │
+    │                                                                       │
+    │  Wraps the whole app in GameProvider (global state) and sets up       │
+    │  all page routes:                                                     │
+    │                                                                       │
+    │    /             → PlayerCreation  (new player form)                  │
+    │    /dashboard    → Dashboard       (main hub, protected)              │
+    │    /fight        → FightScene      (Three.js arena, protected)        │
+    │    /post-fight   → PostFight       (results + XP, protected)          │
+    │    /admin        → AdminPanel      (separate management system)       │
+    │                                                                       │
+    │  Protected routes redirect to / if no player is logged in.           │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  client/src/App.css                          ← ALL VISUAL STYLES      │
+    │                                                                       │
+    │  One CSS file for the entire game. Dark MMA card-game aesthetic.      │
+    │  Organized into sections:                                             │
+    │    CSS Variables    → colors, spacing, border-radius tokens           │
+    │    Utility          → .screen, .dim, .error-text, .panel-title        │
+    │    Buttons          → .btn-primary, .btn-ghost, .btn-danger           │
+    │    Loading spinner  → animated spinner for async waits                │
+    │    PlayerCreation   → form layout, background selector grid           │
+    │    Dashboard        → fighter card, stats rows, XP bars               │
+    │    FightScene       → arena wrapper, HP bars, event log, overlays     │
+    │    PackSelector     → card grid, color-coded pack cards               │
+    │    PostFight        → result banner, XP fill animations               │
+    │    AdminPanel       → tables, tab buttons, login box                  │
+    └───────────────────────────────────────────────────────────────────────┘
+
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    client/src/context/
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    Purpose: Global state that all screens can read and write.
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  GameContext.jsx                             ← GLOBAL STATE           │
+    │                                                                       │
+    │  Stores:                                                              │
+    │    player        → the current logged-in player object                │
+    │    opponent      → the AI opponent selected for the current fight     │
+    │    fightResult   → result of the last fight (won/lost, method, etc.)  │
+    │    loading       → true while an API call is in progress              │
+    │    error         → error message string if an API call fails          │
+    │                                                                       │
+    │  Functions (available to every component):                            │
+    │    createPlayer(data)   → POST to server, saves player, stores ID     │
+    │                           in localStorage so session persists.        │
+    │    fetchMatchup()       → GET from server, sets opponent state.        │
+    │    recordFight(w,m,r)   → POST fight result, updates player object.   │
+    │    resetFightState()    → Clears opponent and fightResult after fight. │
+    │    logout()             → Clears localStorage + resets all state.     │
+    │                                                                       │
+    │  On first load, checks localStorage for a saved player ID and         │
+    │  restores the session automatically.                                  │
+    └───────────────────────────────────────────────────────────────────────┘
+
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    client/src/game/
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    Purpose: All pure game logic. No React, no UI. Just rules and math.
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  fightSimulator.js                           ← FIGHT ENGINE           │
+    │                                                                       │
+    │  The core simulation. Runs entirely on the client (no server call).   │
+    │  Given a player, opponent, and the packs chosen per round, it         │
+    │  simulates the entire fight and returns a detailed result.            │
+    │                                                                       │
+    │  simulateFight(player, opponent, packsPerRound)                       │
+    │    Loops through 3 rounds (or 5 for championship).                    │
+    │    Each round calls simulateRound().                                  │
+    │    Checks for KO (HP = 0), TKO (HP < 18, 55% chance to stop),        │
+    │    or Submission finish each round.                                   │
+    │    If no finish: judges pick winner by total damage dealt per round.  │
+    │                                                                       │
+    │  simulateRound(player, opponent, hp, hp, modifiers, roundNum)         │
+    │    Runs 28 exchanges per round. Each exchange calls simulateExchange. │
+    │    Tracks: HP for both fighters, score, event log, position.          │
+    │                                                                       │
+    │  simulateExchange(player, opponent, position, modifiers)              │
+    │    This is the core action resolver. Position can be:                 │
+    │      standing            → striking, takedown attempts, clinch entry  │
+    │      clinch              → clinch strikes, escape, trip to ground     │
+    │      ground-player-top   → player GnP, submission attempt, scramble  │
+    │      ground-opponent-top → opponent GnP, sub attempt, scramble        │
+    │    Pack modifiers change hit chances, damage multipliers, escape rates│
+    │    Returns: { playerDamage, opponentDamage, event, eventType,         │
+    │               newPosition, submissionFinish }                         │
+    │                                                                       │
+    │  calculateXPGain(opponentBackground, won)                             │
+    │    Returns how much XP each stat earns from this fight.               │
+    │    Used in PostFight to preview gains before the server confirms them. │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  packSystem.js                               ← PACK DEFINITIONS       │
+    │                                                                       │
+    │  Defines all 10 packs and their mechanical effects.                   │
+    │                                                                       │
+    │  PACK_DEFINITIONS — object with all 10 pack configs:                  │
+    │    Each pack has: id, name, description, icon (emoji), color, effect  │
+    │                                                                       │
+    │    BOXER_COMBO         → +25% hand damage, +10% accuracy              │
+    │    TAKEDOWN_DEFENCE    → +35% takedown defense                        │
+    │    SUBMISSION_EXPERT   → +30% submission success rate                 │
+    │    SUBMISSION_ESCAPE   → +40% submission escape rate                  │
+    │    STRIKER_COMBO       → 1-2+leg kick combo, +20% hand, +30% leg dmg  │
+    │    TAKEDOWN_EXPERT     → +35% takedown success rate                   │
+    │    CLINCH_MACHINE      → +50% clinch strike damage                    │
+    │    CLINCH_RELEASE      → escape clinch without taking damage          │
+    │    FLOW_STATE          → +30% dodge rate                              │
+    │    FLOW_STATE_PLUS     → +20% dodge + +25% counter strike damage      │
+    │                                                                       │
+    │  generatePackDrop()                                                   │
+    │    Returns 3 random pack objects for a drop (no duplicates).          │
+    │                                                                       │
+    │  applyPackModifiers(selectedPackIds)                                  │
+    │    Takes the IDs of packs the player chose this round.                │
+    │    Merges all their effects into one modifier object that the         │
+    │    fight simulator reads when calculating outcomes.                   │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  xpSystem.js                                 ← PROGRESSION LOGIC      │
+    │                                                                       │
+    │  STAT_KEYS     → ['hands','legs','takedown','tdDefense','sub','mma']  │
+    │  STAT_LABELS   → Human-readable names for display                     │
+    │  STAT_CATEGORIES → Groups stats under Striking / Grappling / MMA     │
+    │                                                                       │
+    │  calculateOverall(stats)                                              │
+    │    Average of all 6 stats = overall rating.                           │
+    │                                                                       │
+    │  applyXPLocally(stats, xpAccumulators, opponentBg, won)               │
+    │    Client-side preview of XP gains (mirrors server logic exactly).    │
+    │    Returns: newStats, newXpAccumulators, newOverall, statIncreases,   │
+    │             xpGained (per stat). Used in PostFight for the animation. │
+    │                                                                       │
+    │  BACKGROUND_STARTING_STATS                                            │
+    │    Starting stat values for each martial arts background.             │
+    │    All backgrounds designed so their average = 70 (starting overall). │
+    │      MMA        → all stats 70 (perfectly balanced)                  │
+    │      Boxing     → hands 90, legs 75, grappling lower                 │
+    │      Kickboxing → hands 80, legs 80, mma 80, grappling lower         │
+    │      Muay Thai  → legs 85, hands 80, mma 85, sub very low            │
+    │      Wrestling  → takedown 85, tdDefense 85, striking low            │
+    │      BJJ        → submission 90, tdDefense 80, striking low          │
+    │      Sambo      → balanced grappling focus, mma lower                │
+    │                                                                       │
+    │  getXPBarData(xpAccumulators)                                         │
+    │    Returns percent fill for each stat's XP bar (shown in Dashboard). │
+    └───────────────────────────────────────────────────────────────────────┘
+
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    client/src/components/
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    Purpose: Every screen the player sees. One file per screen.
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  PlayerCreation.jsx                          ← SCREEN 1               │
+    │                                                                       │
+    │  The first screen. Shown when no player is saved.                     │
+    │                                                                       │
+    │  Form fields:                                                         │
+    │    Name (required), Nickname (optional), Height, Division             │
+    │    Martial Arts Background (7 options as clickable buttons)           │
+    │                                                                       │
+    │  Live preview panel on the right:                                     │
+    │    Shows the starting stats as bars that update when you pick a       │
+    │    different background. Overall rating shown as big number (70).     │
+    │                                                                       │
+    │  On submit: calls createPlayer() from context → goes to Dashboard.   │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  Dashboard.jsx                               ← SCREEN 2 (Main Hub)    │
+    │                                                                       │
+    │  The home base between fights.                                        │
+    │                                                                       │
+    │  Left panel — Fighter Card:                                           │
+    │    Big overall number, name, nickname, background, height, record     │
+    │    (W-L), division, rank badge (ranked or unranked), win streak       │
+    │    display, FIND A FIGHT button.                                      │
+    │                                                                       │
+    │  Center panel — Stats:                                                │
+    │    All 6 stats as horizontal bars with color coding:                  │
+    │      Green = 85+, Orange = 70–84, Red = below 70                     │
+    │    XP progress bar next to each stat (gold, fills to 50 XP).         │
+    │    Grouped under Striking / Grappling / MMA headers.                 │
+    │                                                                       │
+    │  Right panel — Fight History + Unranked Progress:                    │
+    │    5 circle dots showing unranked fight completion.                   │
+    │    Fight history placeholder (future expansion).                      │
+    │                                                                       │
+    │  FIND A FIGHT button → calls fetchMatchup() → navigates to /fight.   │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  FightScene.jsx                              ← SCREEN 3 (Fight Arena) │
+    │                                                                       │
+    │  The most complex component. Combines Three.js + React.              │
+    │                                                                       │
+    │  THREE.JS ARENA (canvas):                                             │
+    │    Orthographic camera for flat 2D card look.                         │
+    │    Dark arena background with ring ropes (horizontal lines).          │
+    │    Two fighter CARDS as 3D box meshes:                                │
+    │      Left card (blue) = player                                        │
+    │      Right card (red) = opponent                                      │
+    │    Each card has an HP bar mesh above it that shrinks as HP drops.    │
+    │    80-particle burst system: fires particles on hit events.           │
+    │    Screen flash effect (red/blue tint) on hits.                       │
+    │    Cards breathe (subtle sine wave up/down) during idle.              │
+    │    Cards shake sideways when hit.                                     │
+    │                                                                       │
+    │  HTML OVERLAYS (on top of canvas):                                    │
+    │    Top bar: player name vs opponent name, round badge.                │
+    │    HP bars: large visual bars with color (green/orange/red).          │
+    │    Event text: current action shown as a floating pill badge.         │
+    │    Event log: scrolling list of last 8 fight events with color coding.│
+    │    Round score cards: which rounds each fighter has won.              │
+    │                                                                       │
+    │  FIGHT STATE MACHINE:                                                 │
+    │    PACK_DROP  → shows PackSelector overlay (2 drops per round)        │
+    │    ANIMATING  → plays event log one by one with 380ms intervals       │
+    │    ROUND_END  → shows round result overlay, button to continue        │
+    │    FIGHT_END  → redirects to PostFight                                │
+    │                                                                       │
+    │  Flow per round:                                                      │
+    │    Pack Drop 1 (3 cards) → player picks 1                             │
+    │    Pack Drop 2 (3 cards) → player picks 1                             │
+    │    simulateFight() runs with chosen packs → events animate            │
+    │    Round end screen → next round or see results                       │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  PackSelector.jsx                            ← COMPONENT (Overlay)    │
+    │                                                                       │
+    │  The card-picker overlay shown during a fight.                        │
+    │  Receives: dropNumber (1 or 2), 3 pack objects, which is selected,   │
+    │            onSelect callback, onConfirm callback.                    │
+    │                                                                       │
+    │  Renders 3 pack cards in a grid. Each card shows:                    │
+    │    Colored top stripe matching the pack's color                       │
+    │    Emoji icon, pack name, description                                 │
+    │    "✓ SELECTED" badge when chosen                                    │
+    │    Glow border + background tint on selection                         │
+    │                                                                       │
+    │  Confirm button shows pack name once selected, disabled until chosen. │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  PostFight.jsx                               ← SCREEN 4 (Results)     │
+    │                                                                       │
+    │  Shown immediately after the fight ends.                              │
+    │                                                                       │
+    │  Result banner:                                                       │
+    │    VICTORY (green) or DEFEAT (red) — large bold word                  │
+    │    Method and round: "KO — Round 2", "Submission — Round 1", etc.    │
+    │    Opponent name displayed.                                           │
+    │                                                                       │
+    │  XP panel (shown only on win):                                        │
+    │    Shows opponent's background (e.g. "Boxing" → you trained vs it)   │
+    │    Each of the 6 stats shows:                                         │
+    │      current value | stat increase if any (+1, +2) | XP bar filling  │
+    │    XP bars animate from 0 to their fill amount (CSS animation).       │
+    │    Overall rating change shown at the bottom.                         │
+    │    Win streak bonus alert if 5-in-a-row reached.                      │
+    │                                                                       │
+    │  On mount: calls recordFight() to save to server, applies XP.        │
+    │  "BACK TO LOCKER ROOM" button → resets fight state, goes to /dash.   │
+    └───────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │  AdminPanel.jsx                              ← SCREEN 5 (Admin)       │
+    │                                                                       │
+    │  Completely separate from the player game. Accessible at /admin.     │
+    │  Protected by a password key: gilly_admin_2024                        │
+    │                                                                       │
+    │  Three tabs:                                                          │
+    │                                                                       │
+    │  PLAYERS tab:                                                         │
+    │    Table of all registered players showing: name, nickname,          │
+    │    background, overall, rank, record, win streak.                    │
+    │    Inline rank editor: type a number, click Set → updates rank.      │
+    │    Delete button: permanently removes a player.                       │
+    │                                                                       │
+    │  OPPONENTS tab:                                                       │
+    │    Full table of all 15 ranked AI fighters with all their stats.      │
+    │    Full table of all 25 unranked AI fighters with all their stats.    │
+    │                                                                       │
+    │  FIGHTS tab:                                                          │
+    │    Reverse-chronological log of every fight ever recorded.            │
+    │    Shows: date/time, player ID, opponent name, W/L, method, rounds.  │
+    │                                                                       │
+    │  Refresh button re-fetches all data from the server.                 │
+    └───────────────────────────────────────────────────────────────────────┘
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FULL FILE TREE AT A GLANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Jump the Gilly/
+  │
+  ├── package.json                    ← Root: runs both server + client
+  ├── ROADMAP.txt                     ← This file
+  │
+  ├── server/
+  │   ├── package.json                ← Server dependencies (express, cors, uuid)
+  │   ├── index.js                    ← ENTIRE backend: all routes + data logic
+  │   └── data/
+  │       ├── aiOpponents.json        ← 15 ranked + 25 unranked AI fighters
+  │       ├── players.json            ← AUTO-CREATED: saved player data
+  │       └── fights.json             ← AUTO-CREATED: fight history log
+  │
+  └── client/
+      ├── package.json                ← Frontend deps (react, three, axios, router)
+      ├── public/
+      │   └── index.html              ← HTML shell, <div id="root">
+      └── src/
+          ├── index.js                ← Mounts React app
+          ├── App.jsx                 ← Routes: /, /dashboard, /fight, /post-fight, /admin
+          ├── App.css                 ← All styles for every screen
+          │
+          ├── context/
+          │   └── GameContext.jsx     ← Global state + all server API calls
+          │
+          ├── game/                   ← Pure logic, no UI
+          │   ├── fightSimulator.js   ← Round-by-round fight simulation engine
+          │   ├── packSystem.js       ← 10 pack definitions + modifier merger
+          │   └── xpSystem.js         ← XP thresholds, stat growth, starting stats
+          │
+          └── components/             ← One file per screen
+              ├── PlayerCreation.jsx  ← Screen 1: Create your fighter
+              ├── Dashboard.jsx       ← Screen 2: Main hub, stats, find fight
+              ├── FightScene.jsx      ← Screen 3: Three.js arena + pack selection
+              ├── PackSelector.jsx    ← Component: Card-picker overlay mid-fight
+              ├── PostFight.jsx       ← Screen 4: Results + XP animation
+              └── AdminPanel.jsx      ← Screen 5: Admin-only management console
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DATA FLOW SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Browser                          Server (port 3001)          Files on disk
+  ──────                           ──────────────────          ─────────────
+  PlayerCreation
+    → createPlayer()       ──────► POST /api/player      ───► players.json
+    ← player object saved  ◄──────
+
+  Dashboard
+    → fetchMatchup()       ──────► GET /api/matchmaking  ───► aiOpponents.json
+    ← opponent object      ◄──────
+
+  FightScene
+    [runs simulateFight()  ← purely local, no server call]
+    Pack picks + simulate
+    → navigate to /post-fight
+
+  PostFight
+    → recordFight()        ──────► POST /api/fight       ───► fights.json
+    ← updated player       ◄──────                        ───► players.json
+
+  Admin Panel (separate)
+    → load data            ──────► GET /api/admin/*      ───► all JSON files
+    → set rank             ──────► PUT /api/admin/player/:id/rank
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  GAME SYSTEMS QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  XP SYSTEM
+    Win a fight → +50 XP to all stats
+    Background bonus on top:
+      MMA, Sambo   → +10 XP to every stat
+      Boxing       → +30 XP to Hands only
+      Kickboxing   → +15 XP to Hands, +15 XP to Legs
+      Muay Thai    → +15 XP to Hands, +15 XP to Legs
+      Wrestling    → +15 XP to Takedown, +15 XP to TD Defense
+      BJJ          → +15 XP to Submission, +15 XP to TD Defense
+    When any stat hits 50 XP → stat +1, XP resets, overall recalculates
+    Win 5 in a row → ALL stats +10, overall +10 bonus
+
+  FIGHT SYSTEM
+    3 rounds (normal) · 5 rounds (championship — future)
+    2 pack drops per round, 3 cards per drop, pick 1
+    28 exchanges per round across 4 positions: standing, clinch,
+    ground-player-top, ground-opponent-top
+    Finish types: KO (HP = 0), TKO (HP < 18), Submission, Decision
+
+  RANKING
+    Start at rank 70 (unranked)
+    5 unranked fights required before entering ranked pool
+    Win ranked fight → rank improves by 2
+    Lose ranked fight → rank drops by 1
+    Target: climb from rank 70 to rank 1
+
+  STATS
+    Hands       → striking accuracy and power (punches)
+    Legs        → striking accuracy and power (kicks)
+    Takedown    → success rate of takedown attempts
+    TD Defense  → ability to stop opponent takedowns + get up from ground
+    Submission  → success rate for submission attempts + escaping subs
+    MMA         → general all-around modifier affecting every exchange
+    Overall     → automatically calculated as average of all 6 stats
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

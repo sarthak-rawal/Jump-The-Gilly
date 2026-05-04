@@ -1,0 +1,206 @@
+{
+  "ranked": [
+    {
+      "id": "r1", "name": "Iron Mike Torres", "nickname": "Iron",
+      "background": "Boxing", "rank": 1, "overallRating": 94,
+      "stats": { "hands": 100, "legs": 99, "takedown": 89, "tdDefense": 94, "submission": 84, "mma": 98 }
+    },
+    {
+      "id": "r2", "name": "Pablo Ruiz", "nickname": "El Destructor",
+      "background": "Muay Thai", "rank": 2, "overallRating": 92,
+      "stats": { "hands": 100, "legs": 100, "takedown": 83, "tdDefense": 92, "submission": 77, "mma": 100 }
+    },
+    {
+      "id": "r3", "name": "Jake Morrison", "nickname": "The Python",
+      "background": "BJJ", "rank": 3, "overallRating": 90,
+      "stats": { "hands": 78, "legs": 78, "takedown": 90, "tdDefense": 100, "submission": 100, "mma": 94 }
+    },
+    {
+      "id": "r4", "name": "Dave Chen", "nickname": "Rhino",
+      "background": "Wrestling", "rank": 4, "overallRating": 88,
+      "stats": { "hands": 80, "legs": 80, "takedown": 100, "tdDefense": 100, "submission": 85, "mma": 83 }
+    },
+    {
+      "id": "r5", "name": "Kai Nakamura", "nickname": "Ghost",
+      "background": "MMA", "rank": 5, "overallRating": 86,
+      "stats": { "hands": 86, "legs": 86, "takedown": 86, "tdDefense": 86, "submission": 86, "mma": 86 }
+    },
+    {
+      "id": "r6", "name": "Carlos Rivera", "nickname": "The Beast",
+      "background": "Boxing", "rank": 6, "overallRating": 85,
+      "stats": { "hands": 100, "legs": 90, "takedown": 77, "tdDefense": 85, "submission": 73, "mma": 85 }
+    },
+    {
+      "id": "r7", "name": "Ana Volkov", "nickname": "Lightning Legs",
+      "background": "Kickboxing", "rank": 7, "overallRating": 83,
+      "stats": { "hands": 93, "legs": 93, "takedown": 73, "tdDefense": 78, "submission": 68, "mma": 93 }
+    },
+    {
+      "id": "r8", "name": "Ben Okafor", "nickname": "Crusher",
+      "background": "Wrestling", "rank": 8, "overallRating": 82,
+      "stats": { "hands": 72, "legs": 72, "takedown": 97, "tdDefense": 97, "submission": 77, "mma": 77 }
+    },
+    {
+      "id": "r9", "name": "Lin Wei", "nickname": "Fire Dragon",
+      "background": "Muay Thai", "rank": 9, "overallRating": 81,
+      "stats": { "hands": 91, "legs": 96, "takedown": 66, "tdDefense": 76, "submission": 61, "mma": 96 }
+    },
+    {
+      "id": "r10", "name": "Alex Petrov", "nickname": "The Machine",
+      "background": "MMA", "rank": 10, "overallRating": 80,
+      "stats": { "hands": 80, "legs": 80, "takedown": 80, "tdDefense": 80, "submission": 80, "mma": 80 }
+    },
+    {
+      "id": "r11", "name": "Sam Hassan", "nickname": "Viper",
+      "background": "BJJ", "rank": 11, "overallRating": 79,
+      "stats": { "hands": 64, "legs": 64, "takedown": 79, "tdDefense": 89, "submission": 99, "mma": 79 }
+    },
+    {
+      "id": "r12", "name": "Mike O'Brien", "nickname": "The Hammer",
+      "background": "Boxing", "rank": 12, "overallRating": 78,
+      "stats": { "hands": 98, "legs": 83, "takedown": 68, "tdDefense": 78, "submission": 63, "mma": 78 }
+    },
+    {
+      "id": "r13", "name": "Rosa Santos", "nickname": "Thunder Kick",
+      "background": "Kickboxing", "rank": 13, "overallRating": 77,
+      "stats": { "hands": 87, "legs": 87, "takedown": 67, "tdDefense": 72, "submission": 62, "mma": 87 }
+    },
+    {
+      "id": "r14", "name": "Viktor Sokolov", "nickname": "Bear",
+      "background": "Sambo", "rank": 14, "overallRating": 76,
+      "stats": { "hands": 76, "legs": 71, "takedown": 86, "tdDefense": 81, "submission": 81, "mma": 61 }
+    },
+    {
+      "id": "r15", "name": "Jordan Lee", "nickname": "The Wildcard",
+      "background": "MMA", "rank": 15, "overallRating": 75,
+      "stats": { "hands": 75, "legs": 75, "takedown": 75, "tdDefense": 75, "submission": 75, "mma": 75 }
+    }
+  ],
+  "unranked": [
+    {
+      "id": "u1", "name": "Tommy Price", "nickname": "",
+      "background": "MMA", "overallRating": 70,
+      "stats": { "hands": 70, "legs": 70, "takedown": 70, "tdDefense": 70, "submission": 70, "mma": 70 }
+    },
+    {
+      "id": "u2", "name": "Ricardo Valdez", "nickname": "",
+      "background": "Boxing", "overallRating": 70,
+      "stats": { "hands": 90, "legs": 75, "takedown": 60, "tdDefense": 70, "submission": 55, "mma": 70 }
+    },
+    {
+      "id": "u3", "name": "Ray Nguyen", "nickname": "Street Fighter",
+      "background": "Muay Thai", "overallRating": 77,
+      "stats": { "hands": 87, "legs": 92, "takedown": 62, "tdDefense": 72, "submission": 57, "mma": 92 }
+    },
+    {
+      "id": "u4", "name": "Tom Bradley", "nickname": "Ground Game",
+      "background": "Wrestling", "overallRating": 73,
+      "stats": { "hands": 63, "legs": 63, "takedown": 88, "tdDefense": 88, "submission": 68, "mma": 68 }
+    },
+    {
+      "id": "u5", "name": "Felix Obi", "nickname": "The Closer",
+      "background": "BJJ", "overallRating": 80,
+      "stats": { "hands": 65, "legs": 65, "takedown": 80, "tdDefense": 90, "submission": 100, "mma": 80 }
+    },
+    {
+      "id": "u6", "name": "Danny Torres", "nickname": "",
+      "background": "Boxing", "overallRating": 68,
+      "stats": { "hands": 88, "legs": 73, "takedown": 58, "tdDefense": 68, "submission": 53, "mma": 68 }
+    },
+    {
+      "id": "u7", "name": "Marcus Webb", "nickname": "",
+      "background": "MMA", "overallRating": 72,
+      "stats": { "hands": 72, "legs": 72, "takedown": 72, "tdDefense": 72, "submission": 72, "mma": 72 }
+    },
+    {
+      "id": "u8", "name": "Jamal Lee", "nickname": "",
+      "background": "Kickboxing", "overallRating": 71,
+      "stats": { "hands": 81, "legs": 81, "takedown": 61, "tdDefense": 66, "submission": 56, "mma": 81 }
+    },
+    {
+      "id": "u9", "name": "Pavel Kozlov", "nickname": "",
+      "background": "Sambo", "overallRating": 74,
+      "stats": { "hands": 74, "legs": 69, "takedown": 84, "tdDefense": 79, "submission": 79, "mma": 59 }
+    },
+    {
+      "id": "u10", "name": "Carlos Meza", "nickname": "",
+      "background": "Muay Thai", "overallRating": 69,
+      "stats": { "hands": 79, "legs": 84, "takedown": 54, "tdDefense": 64, "submission": 49, "mma": 84 }
+    },
+    {
+      "id": "u11", "name": "Jake Monroe", "nickname": "",
+      "background": "Wrestling", "overallRating": 67,
+      "stats": { "hands": 57, "legs": 57, "takedown": 82, "tdDefense": 82, "submission": 62, "mma": 62 }
+    },
+    {
+      "id": "u12", "name": "Marco Rossi", "nickname": "",
+      "background": "Boxing", "overallRating": 75,
+      "stats": { "hands": 95, "legs": 80, "takedown": 65, "tdDefense": 75, "submission": 60, "mma": 75 }
+    },
+    {
+      "id": "u13", "name": "Sven Hansen", "nickname": "",
+      "background": "MMA", "overallRating": 66,
+      "stats": { "hands": 66, "legs": 66, "takedown": 66, "tdDefense": 66, "submission": 66, "mma": 66 }
+    },
+    {
+      "id": "u14", "name": "Ahmed Hassan", "nickname": "",
+      "background": "BJJ", "overallRating": 73,
+      "stats": { "hands": 58, "legs": 58, "takedown": 73, "tdDefense": 83, "submission": 93, "mma": 73 }
+    },
+    {
+      "id": "u15", "name": "Lee Park", "nickname": "",
+      "background": "Kickboxing", "overallRating": 76,
+      "stats": { "hands": 86, "legs": 86, "takedown": 66, "tdDefense": 71, "submission": 61, "mma": 86 }
+    },
+    {
+      "id": "u16", "name": "Bruno Santos", "nickname": "",
+      "background": "Muay Thai", "overallRating": 74,
+      "stats": { "hands": 84, "legs": 89, "takedown": 59, "tdDefense": 69, "submission": 54, "mma": 89 }
+    },
+    {
+      "id": "u17", "name": "Ivan Petrov", "nickname": "",
+      "background": "Sambo", "overallRating": 70,
+      "stats": { "hands": 70, "legs": 65, "takedown": 80, "tdDefense": 75, "submission": 75, "mma": 55 }
+    },
+    {
+      "id": "u18", "name": "Chris Thompson", "nickname": "",
+      "background": "Boxing", "overallRating": 72,
+      "stats": { "hands": 92, "legs": 77, "takedown": 62, "tdDefense": 72, "submission": 57, "mma": 72 }
+    },
+    {
+      "id": "u19", "name": "Derek Chan", "nickname": "",
+      "background": "MMA", "overallRating": 78,
+      "stats": { "hands": 78, "legs": 78, "takedown": 78, "tdDefense": 78, "submission": 78, "mma": 78 }
+    },
+    {
+      "id": "u20", "name": "Kim Lee", "nickname": "",
+      "background": "Kickboxing", "overallRating": 65,
+      "stats": { "hands": 75, "legs": 75, "takedown": 55, "tdDefense": 60, "submission": 50, "mma": 75 }
+    },
+    {
+      "id": "u21", "name": "Tony Diaz", "nickname": "",
+      "background": "Wrestling", "overallRating": 69,
+      "stats": { "hands": 59, "legs": 59, "takedown": 84, "tdDefense": 84, "submission": 64, "mma": 64 }
+    },
+    {
+      "id": "u22", "name": "Rob Miller", "nickname": "",
+      "background": "BJJ", "overallRating": 67,
+      "stats": { "hands": 52, "legs": 52, "takedown": 67, "tdDefense": 77, "submission": 87, "mma": 67 }
+    },
+    {
+      "id": "u23", "name": "Manny Cruz", "nickname": "",
+      "background": "Muay Thai", "overallRating": 72,
+      "stats": { "hands": 82, "legs": 87, "takedown": 57, "tdDefense": 67, "submission": 52, "mma": 87 }
+    },
+    {
+      "id": "u24", "name": "Alex Wong", "nickname": "",
+      "background": "Boxing", "overallRating": 77,
+      "stats": { "hands": 97, "legs": 82, "takedown": 67, "tdDefense": 77, "submission": 62, "mma": 77 }
+    },
+    {
+      "id": "u25", "name": "Sam Carter", "nickname": "",
+      "background": "MMA", "overallRating": 75,
+      "stats": { "hands": 75, "legs": 75, "takedown": 75, "tdDefense": 75, "submission": 75, "mma": 75 }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Runtime data files (auto-created on first server start)
+server/data/players.json
+server/data/fights.json
+server/data/matchRequests.json
+
+# Claude Code local settings
+.claude/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Build output
+client/build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Session exports
+claude-session.jsonl
+codex-session.jsonl
